@@ -1,0 +1,259 @@
+/* --- Base Header Styles --- */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 2rem;
+    /* ✨ IDEA: A fresh, clean background */
+    background-color: #ffffff;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+/* --- Logo Styles --- */
+.logoLink {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    transition: transform 0.3s ease;
+}
+
+.logoLink:hover {
+    transform: scale(1.05);
+}
+
+.logoIcon {
+    font-size: 2.2rem;
+    margin-right: 0.75rem;
+    background: linear-gradient(45deg, #800000, #c0392b);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.logoText {
+    font-size: 1.6rem;
+    font-weight: 700;
+    background: linear-gradient(45deg, #800000, #c0392b);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+
+/* --- Desktop Navigation Links --- */
+.nav {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.navLink {
+    padding: 0.5rem 0;
+    text-decoration: none;
+    /* ✨ IDEA: Softer font color */
+    color: #4a5568; /* Slate Gray */
+    font-weight: 600;
+    position: relative;
+    transition: color 0.3s ease;
+}
+
+.navLink:after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    width: 0;
+    height: 3px;
+    background: linear-gradient(90deg, #6a82fb, #fc5c7d);
+    border-radius: 2px;
+    transition: width 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.navLink:hover {
+    color: #2c3e50;
+}
+
+.navLink:hover:after,
+.activeLink:after {
+    width: 100%;
+}
+
+.activeLink {
+    color: #6a82fb;
+}
+
+/* --- Logout Button --- */
+.logoutButton {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: transparent;
+    border: none;
+    color: #4a5568;
+    padding: 0.6rem 1.2rem;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    margin-left: 1rem;
+    transition: all 0.3s ease;
+}
+
+.logoutButton:hover {
+    background-color: #fce8ec;
+    color: #fc5c7d;
+}
+
+/* --- Mobile & Responsive Styles --- */
+@media (max-width: 992px) {
+    .header {
+        padding: 1rem 1.5rem;
+    }
+
+    /* ✨ IDEA: A stunning gradient background for the mobile menu */
+    .nav {
+        position: fixed;
+        top: 0;
+        right: 0;
+        width: 80%;
+        max-width: 350px;
+        height: 100%;
+        flex-direction: column;
+        align-items: stretch; /* Stretch items to fill width */
+        padding: 6rem 0; /* Padding top/bottom, zero left/right */
+        gap: 0; /* Remove gap to use dividers */
+        background: linear-gradient(180deg, #fdfbfb 0%, #ebedee 100%);
+        transform: translateX(100%);
+        transition: transform 0.4s cubic-bezier(0.86, 0, 0.07, 1);
+        z-index: 1001;
+        overflow-y: auto; /* ✨ IDEA: Allow scrolling for many options */
+        box-shadow: -10px 0 30px rgba(0, 0, 0, 0.1);
+    }
+
+    .navOpen {
+        transform: translateX(0);
+    }
+
+    .navBackdrop {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.6);
+        backdrop-filter: blur(5px);
+        opacity: 0;
+        visibility: hidden;
+        transition: opacity 0.4s ease;
+        z-index: 1000;
+    }
+
+    .navBackdropOpen {
+        opacity: 1;
+        visibility: visible;
+    }
+
+    .navLink {
+        width: 100%;
+        font-size: 1.2rem;
+        padding: 1.2rem 2.5rem; /* More spacious padding */
+        /* ✨ IDEA: Added a subtle horizontal line between items */
+        border-bottom: 1px solid #dce0e6;
+        opacity: 0;
+        transform: translateX(-20px);
+        animation: slideIn 0.5s forwards;
+        color: #3f4c6b; /* Darker blue-gray for readability */
+    }
+
+    .navLink:first-of-type {
+        border-top: 1px solid #dce0e6;
+    }
+
+    /* ✨ IDEA: Clearer active link style for mobile */
+    .activeLink {
+        color: #6a82fb;
+        background-color: rgba(106, 130, 251, 0.08);
+        font-weight: 700;
+    }
+
+    .navLink:hover {
+        background-color: rgba(106, 130, 251, 0.05);
+    }
+
+    .logoutButton {
+        width: auto; /* Don't force to full width */
+        font-size: 1.2rem;
+        margin: 2rem auto 0; /* Center the button */
+        padding: 0.8rem 2.5rem;
+        background: #fce8ec;
+        color: #fc5c7d;
+        border-radius: 50px;
+        opacity: 0;
+        transform: translateX(-20px);
+        animation: slideIn 0.5s forwards;
+    }
+
+    .logoutButton:hover {
+        transform: scale(1.05);
+        box-shadow: 0 4px 20px rgba(252, 92, 125, 0.3);
+    }
+
+
+    /* Staggered animation for menu items */
+    .navOpen .navLink:nth-child(1) { animation-delay: 0.1s; }
+    .navOpen .navLink:nth-child(2) { animation-delay: 0.15s; }
+    .navOpen .navLink:nth-child(3) { animation-delay: 0.2s; }
+    .navOpen .navLink:nth-child(4) { animation-delay: 0.25s; }
+    .navOpen .navLink:nth-child(5) { animation-delay: 0.3s; }
+    .navOpen .navLink:nth-child(6) { animation-delay: 0.35s; }
+    .navOpen .navLink:nth-child(7) { animation-delay: 0.4s; }
+    .navOpen .navLink:nth-child(8) { animation-delay: 0.45s; }
+    .navOpen .navLink:nth-child(9) { animation-delay: 0.5s; }
+    .navOpen .logoutButton { animation-delay: 0.55s; }
+
+    @keyframes slideIn {
+        to {
+            opacity: 1;
+            transform: translateX(0);
+        }
+    }
+
+    /* --- Animated Hamburger Icon --- */
+    .menuToggle {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-around;
+        width: 2rem;
+        height: 2rem;
+        background: transparent;
+        border: none;
+        cursor: pointer;
+        padding: 0;
+        z-index: 1002;
+    }
+
+    .hamburgerLine {
+        width: 2rem;
+        height: 3px;
+        background: #2c3e50; /* Match logo text color */
+        border-radius: 10px;
+        transition: all 0.3s linear;
+        position: relative;
+        transform-origin: 1px;
+    }
+
+    .menuToggleOpen .hamburgerLine:nth-child(1) {
+        transform: rotate(45deg);
+    }
+
+    .menuToggleOpen .hamburgerLine:nth-child(2) {
+        opacity: 0;
+        transform: translateX(20px);
+    }
+
+    .menuToggleOpen .hamburgerLine:nth-child(3) {
+        transform: rotate(-45deg);
+    }
+}
